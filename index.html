@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mystic Horizon - A magical endless runner adventure. Choose your hero, survive the wilds!">
+    <title>MYSTIC HORIZON — Enchanted Runner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Quicksand:wght@300;400;500;600;700&family=Bungee+Shade&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game-wrapper">
+    <canvas id="gameCanvas" width="900" height="500"></canvas>
+
+    <div id="hud">
+        <div><div class="hud-label">Score</div><div class="hud-score" id="hud-score">0000</div></div>
+        <div class="hud-right">
+            <div class="hud-label">Best</div>
+            <div class="hud-highscore" id="hud-best">0000</div>
+            <div class="hud-speed" id="hud-speed">1.0x</div>
+            <div class="hud-diff" id="hud-diff">NORMAL</div>
+        </div>
+    </div>
+
+    <button id="music-toggle" onclick="toggleMusic()">♪ Music ON</button>
+
+    <!-- START SCREEN -->
+    <div class="overlay" id="start-screen">
+        <div class="title-main">RUNNER STUDIO</div>
+        <div class="title-sub">Enchanted Runner</div>
+
+        <div class="section-label">Choose Hero</div>
+        <div class="char-grid" id="char-grid"></div>
+
+        <div class="section-label">Mode</div>
+        <div class="diff-grid">
+            <div class="diff-btn easy" onclick="setDifficulty('easy',this)">Chill</div>
+            <div class="diff-btn normal selected" onclick="setDifficulty('normal',this)">Normal</div>
+            <div class="diff-btn hard" onclick="setDifficulty('hard',this)">Difficult</div>
+        </div>
+
+        <button class="play-btn" onclick="startGame()">PLAY</button>
+        <div class="controls-hint">
+            <div class="hint-key"><kbd>SPACE</kbd> Jump</div>
+            <div class="hint-key"><kbd>↓</kbd> Slide</div>
+        </div>
+    </div>
+
+    <!-- GAME OVER -->
+    <div class="overlay hidden" id="gameover-screen">
+        <div class="go-title">FALLEN</div>
+        <div class="go-sub">The Horizon Fades</div>
+        <div class="go-score-label">Final Score</div>
+        <div class="go-score" id="go-score">0000</div>
+        <div class="go-best" id="go-best">BEST: 0000</div>
+        <div class="go-record hidden" id="go-record">✦ NEW RECORD ✦</div>
+        <button class="restart-btn" onclick="restartGame()">TRY AGAIN</button>
+    </div>
+
+    <div class="mobile-controls">
+        <div class="mob-btn" ontouchstart="mJump(event)" onmousedown="mJump(event)">JUMP</div>
+        <div class="mob-btn" ontouchstart="mSlide(event)" ontouchend="mSlideEnd(event)" onmousedown="mSlide(event)" onmouseup="mSlideEnd(event)">SLIDE</div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
